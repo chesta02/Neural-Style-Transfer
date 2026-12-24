@@ -1,0 +1,38 @@
+# macOS system files
+.DS_Store
+**/.DS_Store
+
+# Python cache and bytecode
+__pycache__/
+**/__pycache__/
+*.py[cod]
+
+# Anaconda metadata
+anaconda_projects/
+
+# Jupyter temporary files
+.ipynb_checkpoints/
+.virtual_checkpoints/
+
+# Virtual environments
+.venv/
+venv/
+
+# Environment variables and secrets
+.env
+
+.vscode/
+
+# Old Conda environment
+NST_CODE/mhai/
+
+# Exclude unused training experiments
+NST_CODE/experiments/Big_Data_512/
+
+# Keep only the best trained decoder for deployment
+NST_CODE/experiments/Big_Data_512_w5/*
+!NST_CODE/experiments/Big_Data_512_w5/best_decoder.pth
+
+# User uploads and generated results
+NST_CODE/static/uploads/*
+!NST_CODE/static/uploads/.gitkeep

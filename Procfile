@@ -1,0 +1,1 @@
+web: gunicorn --chdir NST_CODE app:app
