@@ -1,1 +1,1 @@
-web: gunicorn --chdir NST_CODE app:app
+web: gunicorn --chdir NST_CODE --workers 1 --timeout 300 app:app
