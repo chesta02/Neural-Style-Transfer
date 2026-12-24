@@ -89,6 +89,7 @@ def index():
     error = None
 
     if form.validate_on_submit():
+        print("[NST] Form submitted", flush=True)
         if form.content.data and form.content.data.filename:
             if allowed_file(form.content.data.filename):
                 content_filename = secure_filename(form.content.data.filename)
@@ -112,13 +113,21 @@ def index():
             try:
                 content_image = Image.open(content_path).convert('RGB')
                 style_image = Image.open(style_path).convert('RGB')
+                print("[NST] Images loaded successfully", flush=True)
 
                 alpha = float(form.alpha.data)
                 stylized_image = style_transfer(content_image, style_image, encoder, decoder, alpha, device)
 
+                print("[NST] Starting image transformation", flush=True)
+
+                stylized_image = style_transfer(content_image, style_image, encoder, decoder, alpha, device)
+
+                print("[NST] Image transformation completed", flush=True)
+
                 result_filename = 'stylized_' + content_filename
                 result_path = os.path.join(app.config['UPLOAD_FOLDER'], result_filename)
                 save_image(stylized_image, result_path)
+                print("[NST] Result saved successfully", flush=True)
                 
                 result_image = result_filename
             except Exception as e:
